@@ -1,20 +1,20 @@
 # Progress — SoroJá
 
-| ID | Item | Stage | Updated | Link |
-|---|---|---|---|---|
-| sj-1 | Edu to decide whether to re-read the 50 skipped calls (may raise the 272 answered) | captured | 2026-11-22 | |
-| sj-2 | Edu to decide how a candidate number becomes a published number | captured | 2026-11-22 | |
-| sj-3 | Republish validacao.soroja.com.br and the private Number Hunt artifact with the 22/11 hunt data | captured | 2026-11-22 | |
-| sj-4 | Dialer phone: reapply the 10:30 hold after any other call (hold_soroja.py); 99-call goal at risk | in progress | 2026-11-25 | |
-| sj-5 | Verify new airplane hours (21:00-06:59) and empty daily list on the phone's home screen | deployed | 2026-11-22 | |
-| sj-6 | MG, RN and RS data follow-ups moved to 01/12 | captured | 2026-11-27 | |
-| sj-7 | Create vault "DC Cruz — SoroJá" (not created yet) | captured | 2026-11-13 | |
-
+| ID   | Item                                                                                             | Stage       | Updated    | Link |
+| ---- | ------------------------------------------------------------------------------------------------ | ----------- | ---------- | ---- |
+| sj-1 | Edu to decide whether to re-read the 50 skipped calls (may raise the 272 answered)               | captured    | 2026-11-22 |      |
+| sj-2 | Edu to decide how a candidate number becomes a published number                                  | captured    | 2026-11-22 |      |
+| sj-3 | Republish validacao.soroja.com.br and the private Number Hunt artifact with the 22/11 hunt data  | captured    | 2026-11-22 |      |
+| sj-4 | Dialer phone: reapply the 10:30 hold after any other call (hold_soroja.py); 99-call goal at risk | in progress | 2026-11-25 |      |
+| sj-5 | Verify new airplane hours (21:00-06:59) and empty daily list on the phone's home screen          | deployed    | 2026-11-22 |      |
+| sj-6 | MG, RN and RS data follow-ups moved to 01/12                                                     | captured    | 2026-11-27 |      |
+| sj-7 | Create vault "DC Cruz — SoroJá" (not created yet)                                                | captured    | 2026-11-13 |      |
 
 Dated log of every change, newest first. Each entry says what changed, why, which checks
 ran, whether it was deployed, and what is still open. Format: see `AGENTS.md`.
 
 ## 2026-11-28 — Items table for Supervisor (Claude Sonnet, Supervisor U12)
+
 The table at the top lists open items by stage (captured, in progress, fixed, deployed, tested, dropped).
 Supervisor reads it for the morning brief; update a row's Stage and Updated date when an item moves.
 Drafted from the latest Open lines, Edu to trim.
