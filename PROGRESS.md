@@ -1,7 +1,27 @@
 # Progress — SoroJá
 
+| ID   | Item                                                                                             | Stage       | Updated    | Link |
+| ---- | ------------------------------------------------------------------------------------------------ | ----------- | ---------- | ---- |
+| sj-1 | Edu to decide whether to re-read the 50 skipped calls (may raise the 272 answered)               | captured    | 2026-11-22 |      |
+| sj-2 | Edu to decide how a candidate number becomes a published number                                  | captured    | 2026-11-22 |      |
+| sj-3 | Republish validacao.soroja.com.br and the private Number Hunt artifact with the 22/11 hunt data  | captured    | 2026-11-22 |      |
+| sj-4 | Dialer phone: reapply the 10:30 hold after any other call (hold_soroja.py); 99-call goal at risk | in progress | 2026-11-25 |      |
+| sj-5 | Verify new airplane hours (21:00-06:59) and empty daily list on the phone's home screen          | deployed    | 2026-11-22 |      |
+| sj-6 | MG, RN and RS data follow-ups moved to 01/12                                                     | captured    | 2026-11-27 |      |
+| sj-7 | Create vault "DC Cruz — SoroJá" (not created yet)                                                | captured    | 2026-11-13 |      |
+
 Dated log of every change, newest first. Each entry says what changed, why, which checks
 ran, whether it was deployed, and what is still open. Format: see `AGENTS.md`.
+
+## 2026-11-29 — Make the existing task list visible in Supervisor (Edu + Codex)
+
+At Edu's request, copied only the already-merged items table from origin/main
+into this working copy. Kept every item ID, stage and date; preserved the active
+branch, previous log text and all pre-existing unfinished files. Existing log
+edits remain outside the documentation commit. No feature integration was performed.
+Checks: exact merged-table comparison, Supervisor parser and preservation checks.
+Deployed: no; no application code or data changed. Remaining product work retains
+its recorded stage. Notion: pending (consolidated Supervisor Build log).
 
 ## 2026-11-22 — Evening extraction, window reset on the phone, new radio hours (Edu + Claude Code)
 
