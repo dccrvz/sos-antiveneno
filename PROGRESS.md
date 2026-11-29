@@ -13,6 +13,16 @@
 Dated log of every change, newest first. Each entry says what changed, why, which checks
 ran, whether it was deployed, and what is still open. Format: see `AGENTS.md`.
 
+## 2026-11-29 — Make the existing task list visible in Supervisor (Edu + Codex)
+
+At Edu's request, copied only the already-merged items table from origin/main
+into this working copy. Kept every item ID, stage and date; preserved the active
+branch, previous log text and all pre-existing unfinished files. Existing log
+edits remain outside the documentation commit. No feature integration was performed.
+Checks: exact merged-table comparison, Supervisor parser and preservation checks.
+Deployed: no; no application code or data changed. Remaining product work retains
+its recorded stage. Notion: pending (consolidated Supervisor Build log).
+
 ## 2026-11-28 — Items table for Supervisor (Claude Sonnet, Supervisor U12)
 
 The table at the top lists open items by stage (captured, in progress, fixed, deployed, tested, dropped).
