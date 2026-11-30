@@ -1,17 +1,28 @@
 # Progress — SoroJá
 
-| ID   | Item                                                                                             | Stage       | Updated    | Link |
-| ---- | ------------------------------------------------------------------------------------------------ | ----------- | ---------- | ---- |
-| sj-1 | Edu to decide whether to re-read the 50 skipped calls (may raise the 272 answered)               | captured    | 2026-11-22 |      |
-| sj-2 | Edu to decide how a candidate number becomes a published number                                  | captured    | 2026-11-22 |      |
-| sj-3 | Republish validacao.soroja.com.br and the private Number Hunt artifact with the 22/11 hunt data  | captured    | 2026-11-22 |      |
-| sj-4 | Dialer phone: reapply the 10:30 hold after any other call (hold_soroja.py); 99-call goal at risk | in progress | 2026-11-25 |      |
-| sj-5 | Verify new airplane hours (21:00-06:59) and empty daily list on the phone's home screen          | deployed    | 2026-11-22 |      |
-| sj-6 | MG, RN and RS data follow-ups moved to 01/12                                                     | captured    | 2026-11-27 |      |
-| sj-7 | Create vault "DC Cruz — SoroJá" (not created yet)                                                | captured    | 2026-11-13 |      |
+| ID   | Item                                                                                    | Stage    | Updated    | Link |
+| ---- | --------------------------------------------------------------------------------------- | -------- | ---------- | ---- |
+| sj-1 | Edu to decide whether to re-read the 50 skipped calls (may raise the 272 answered)      | captured | 2026-11-22 |      |
+| sj-2 | Edu to decide how a candidate number becomes a published number                         | captured | 2026-11-22 |      |
+| sj-3 | Publish the November 22 data to the validation dashboard and private Number Hunt page   | fixed    | 2026-11-30 |      |
+| sj-4 | November 25 morning hold expired after an intervening call                              | dropped  | 2026-11-30 |      |
+| sj-5 | Verify new airplane hours (21:00-06:59) and empty daily list on the phone's home screen | deployed | 2026-11-22 |      |
+| sj-6 | MG, RN and RS data follow-ups moved to 01/12                                            | captured | 2026-11-27 |      |
+| sj-7 | Create vault "DC Cruz — SoroJá" (not created yet)                                       | captured | 2026-11-13 |      |
 
 Dated log of every change, newest first. Each entry says what changed, why, which checks
 ran, whether it was deployed, and what is still open. Format: see `AGENTS.md`.
+
+## 2026-11-30 — Reconcile two dated phone tasks (Edu + Codex)
+
+Closed the November 22 dashboard and private Number Hunt publication item from the
+same-day archive and validation diary. A read-only check of the live dashboard
+confirmed data through November 29. The November 29 archive describes the separate
+private artifact as the prior snapshot. Dropped the November 25 morning hold. That
+day's log records that the hold failed after another call. The request applied to
+that morning, and the November 29 log records a 09:00 alarm for November 30.
+
+Deployed: no. No calls, phone changes or republication. Notion project log updated.
 
 ## 2026-11-30 — Prepare sponsor selection and verify the phone evidence (Edu + Codex)
 
