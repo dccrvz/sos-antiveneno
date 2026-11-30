@@ -13,6 +13,22 @@
 Dated log of every change, newest first. Each entry says what changed, why, which checks
 ran, whether it was deployed, and what is still open. Format: see `AGENTS.md`.
 
+## 2026-11-30 — Prepare sponsor selection and verify the phone evidence (Edu + Codex)
+
+The private Notion campaign task now tracks ten sponsor prospects with verified
+institutional channels, local fit and remaining qualification questions. The
+sponsor overview still shows the November 22 cutoff for alternative numbers.
+The disclosure task records three options and a fresh count using the last
+attempt per distinct number. The official and alternative series reconcile to
+3,938 attempts through November 29. The public project data and site were
+unchanged. No outreach took place.
+
+Checks included all ten institutional pages, the live overview, the private
+dashboard source and the November 29 validation diary. Notion project log and
+three task records updated. Edu chooses the first prospect and audience and
+identifies who requested the overview. Deployment was unnecessary.
+
+
 ## 2026-11-29 — Make the existing task list visible in Supervisor (Edu + Codex)
 
 At Edu's request, copied only the already-merged items table from origin/main
