@@ -23,8 +23,9 @@ unit, 5 do not say the place, 8 are another place. Hunt totals: 122 answered cov
 30 known other destinations, 92 identity candidates. In this repo: 8 numbers added to
 `answered-elsewhere.json`; `number-hunt.html` and `source_scores.*` rebuilt. Evidence and summary:
 phone workspace `outputs/call-archive/2026-12-02-review/`. Checks: dashboard totals (4,168
-attempts, 394 probable humans) match 3,938 + 230 and 372 + 22. Deployed: no; validation
-dashboard not published (awaits Edu). Open: sj-1 and sj-2 (confirmation rule) before any re-calls.
+attempts, 394 probable humans) match 3,938 + 230 and 372 + 22. Deployed: validation dashboard
+published on Edu's OK (live check: 4,168 attempts, snapshot 2026-12-08 09:51); this repo pushed
+(no `app/` change). Open: sj-1 and sj-2 (confirmation rule) before any re-calls.
 
 ## 2026-12-08 — Tuesday operations review (Codex)
 
