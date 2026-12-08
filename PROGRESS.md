@@ -13,6 +13,23 @@
 Dated log of every change, newest first. Each entry says what changed, why, which checks
 ran, whether it was deployed, and what is still open. Format: see `AGENTS.md`.
 
+## 2026-12-07 — Draft rule for confirming answered number-hunt candidates (Edu + Claude Code)
+
+New `reports/number-hunt-2026-11/CONFIRMATION_RULE.md`: four proposed levels (confirmed,
+probable, other place, same unit but office hours), a short re-call script, a review sheet
+layout, and the decisions Edu still has to make (sj-1, sj-2). The levels and script come from
+a Supervisor hand-off to Claude (branch `handoff/hmxdw6als03943fc1`, not merged). That
+hand-off started from the last commit and so saw first-run figures only (45 answered); the
+second-run files had been sitting uncommitted since 29 November. Those files and six
+PROGRESS entries (25 Nov to 4 Dec) were committed first, unchanged, in 92103dc. The document
+was then added by hand with the figures of the 29 November import: 1,372 of 1,602 dialled,
+100 answered covering 89 units, 22 another place, 78 answered and unconfirmed (36 first run,
+42 second). Checks: `git diff --check` clean; `./scripts/check.sh` passes (it failed first on
+the Prettier check of `PROGRESS.md`, from one line in an older entry; formatted). Deployed: no
+(docs only; nothing in `app/` changed). Not pushed: local `main` is ahead of and behind GitHub
+and needs a pull first. Open: Edu chooses the rule; calls after 29 November are not imported;
+the hand-off branch can be deleted. Notion: task updated; maintenance log pending.
+
 ## 2026-12-04 — Draft the FAPESP PIPE Jornada pre-proposal (Claude Code)
 
 Edu decided on 4 Dec to apply, doing the critical research himself at 24 h/week. Read the
@@ -71,7 +88,6 @@ Checks included all ten institutional pages, the live overview, the private
 dashboard source and the November 29 validation diary. Notion project log and
 three task records updated. Edu chooses the first prospect and audience and
 identifies who requested the overview. Deployment was unnecessary.
-
 
 ## 2026-11-29 — Download and review phone calls through 29 November (Codex)
 
