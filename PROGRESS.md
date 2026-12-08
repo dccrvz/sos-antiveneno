@@ -13,6 +13,30 @@
 Dated log of every change, newest first. Each entry says what changed, why, which checks
 ran, whether it was deployed, and what is still open. Format: see `AGENTS.md`.
 
+## 2026-12-08 — Import and review the last hunt calls, 30 Nov–2 Dec (Claude Code, Opus 5.5)
+
+Edu asked whether the dialer runs today. It does not: it is disabled on the phone and its run
+ended on 2 Dec after 32 calls, because the queue was empty. All 1,602 hunt candidates are now
+dialled. Pulled the 230 new attempts (journal hash matches the phone), archived them, transcribed
+203 locally and read all 47 connected transcripts. 22 people answered: 9 name or match the listed
+unit, 5 do not say the place, 8 are another place. Hunt totals: 122 answered covering 113 units,
+30 known other destinations, 92 identity candidates. In this repo: 8 numbers added to
+`answered-elsewhere.json`; `number-hunt.html` and `source_scores.*` rebuilt. Evidence and summary:
+phone workspace `outputs/call-archive/2026-12-02-review/`. Checks: dashboard totals (4,168
+attempts, 394 probable humans) match 3,938 + 230 and 372 + 22. Deployed: no; validation
+dashboard not published (awaits Edu). Open: sj-1 and sj-2 (confirmation rule) before any re-calls.
+
+## 2026-12-08 — Tuesday operations review (Codex)
+
+Reconciled four automated notices and the already logged Praia Grande community report.
+Confirmed the existing red alert in production from the live JSON and rendering code;
+official routing and availability were not verified. Checked MG, RN and RS official
+sources; no confirmed changes, next review 2026-12-11. GoatCounter still required login
+in isolated access; no metrics recorded, next check 2026-12-15.
+
+Deployed: no. No public data, app, or Sheet changes. Notion: intake, tracker, and
+analytics handoff updated.
+
 ## 2026-12-07 — Merge GitHub main into local main and push (Edu + Claude Code)
 
 Local `main` was 5 commits ahead of GitHub and 7 behind. Merged `origin/main` (onde-estamos

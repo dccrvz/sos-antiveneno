@@ -1,5 +1,5 @@
 {
-  "note": "Candidate numbers where a respondent explicitly identified another place or department. Manual transcript reviews on 22 and 29 November; original audio retained. Not counted as a working contact for the intended unit.",
+  "note": "Candidate numbers where a respondent explicitly identified another place or department. Manual transcript reviews on 22 and 29 November and 8 December (calls of 30 Nov–2 Dec); original audio retained. Not counted as a working contact for the intended unit.",
   "numbers": {
     "7420400001": "city hall",
     "1833614423": "private company",
@@ -22,6 +22,14 @@
     "4635551492": "Planalto accounting office, explicitly identified",
     "6635972801": "fleet department, rather than intended health unit",
     "1934759002": "finance secretariat, explicitly identified",
-    "1148869600": "city hall of Itu, respondent greeting"
+    "1148869600": "city hall of Itu, respondent greeting",
+    "4635369176": "a clinic (Dr. Hernani), explicitly \"aqui é uma clínica\"",
+    "6634113500": "city hall, respondent greeting",
+    "4933216738": "an accounting office, respondent greeting",
+    "1535422954": "Casa da Gestante, not the listed Santa Casa",
+    "1738433850": "city hall of Ouro Oeste, respondent greeting",
+    "3432491400": "Hospital Santo Antônio, not the listed municipal emergency unit",
+    "7131154378": "Bahia state health secretariat, respondent identification",
+    "4436429945": "an accounting office, respondent greeting"
   }
 }
