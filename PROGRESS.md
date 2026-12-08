@@ -14,11 +14,21 @@
 Dated log of every change, newest first. Each entry says what changed, why, which checks
 ran, whether it was deployed, and what is still open. Format: see `AGENTS.md`.
 
-## 2026-12-07 — FAPESP PIPE branch: main merged again (Claude Code)
+## 2026-12-07 — FAPESP PIPE branch: main merged again, twice (Claude Code)
 
-Routine: resolved a PROGRESS.md conflict on PR #56, keeping both sides; sj-8 date updated. Checks:
+Routine: resolved PROGRESS.md conflicts on PR #56, keeping both sides; sj-8 date updated. Checks:
 prettier, `git diff --check`. Deployed: no. Open: sj-8 (merge PR #56, which has no approval yet).
 Notion: done (FAPESP pre-proposal task).
+
+## 2026-12-07 — Mirror all community notes into the Sheet (Claude Code, Fable 5.2)
+
+The Overrides Sheet had no Community Notes tab, so a later Setup plus Sheet publish would have
+overwritten `data/community_notes.json` with only the new rows. Created the tab and filled it
+with the 12 notes that are live (11 older ones and Praia Grande), status `published`. The data
+validation that Setup adds to the category column was not applied; run Setup once from the
+Sheet menu. Checks: read the tab back and compared it to the JSON on `main`.
+Deployed: no app or dataset change. This supersedes the "Sheet still needs the same row" line
+in the entry below. Notion: done.
 
 ## 2026-12-07 — Publish community note for Praia Grande, CNES 2716097 (Claude Code, Fable 5.2)
 
