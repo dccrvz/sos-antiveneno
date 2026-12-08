@@ -13,6 +13,18 @@
 Dated log of every change, newest first. Each entry says what changed, why, which checks
 ran, whether it was deployed, and what is still open. Format: see `AGENTS.md`.
 
+## 2026-12-07 — Publish community note for Praia Grande, CNES 2716097 (Claude Code, Fable 5.2)
+
+A reader reported by email (6 Dec) that Complexo Hospitalar Irmã Dulce no longer treats
+venomous-animal accidents, that care moved to the nearby Pronto-Socorro, and that scorpion
+antivenom was unavailable at the time. Edu asked to publish it as a community report. Added a
+`wrong_unit` note in `data/community_notes.json` (canned text, no reporter data, official
+fields untouched), rebuilt both `hospitals.json`, bumped `CACHE_NAME` to `soroja-v36` and added
+a test. Edited the JSON directly, as on 16 Oct; the Community Notes tab of the Sheet still
+needs the same row or the next Sheet publish will drop the note. Checks: `./scripts/check.sh`.
+Deployed: on merge to `main` (Vercel). Open: unverified with the hospital or the SES-SP; the
+name of the Pronto-Socorro is not confirmed; reply to the reporter is drafted, not sent.
+
 ## 2026-11-28 — Items table for Supervisor (Claude Sonnet, Supervisor U12)
 
 The table at the top lists open items by stage (captured, in progress, fixed, deployed, tested, dropped).

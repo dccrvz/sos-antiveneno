@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-16",
+  "generated_at": "2026-12-07",
   "notes": {
     "2585367": [
       {
@@ -76,6 +76,13 @@
         "category": "other",
         "reported_at": "2026-10-16",
         "public_summary": "Em contato telefônico, foi informado que esta unidade não atende acidentes com animais peçonhentos. Informação ainda não confirmada oficialmente. Ligue e confirme o atendimento antes de se deslocar: (34) 3855-1228."
+      }
+    ],
+    "2716097": [
+      {
+        "category": "wrong_unit",
+        "reported_at": "2026-12-06",
+        "public_summary": "Relato da comunidade: o atendimento a picadas não é mais feito neste hospital, e sim no Pronto-Socorro próximo. Segundo o relato, não havia soro antiescorpiônico no momento. Informação não confirmada oficialmente. Ligue antes de se deslocar: (13) 3476 4435."
       }
     ]
   }
