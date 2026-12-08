@@ -13,6 +13,15 @@
 Dated log of every change, newest first. Each entry says what changed, why, which checks
 ran, whether it was deployed, and what is still open. Format: see `AGENTS.md`.
 
+## 2026-12-07 — Merge GitHub main into local main and push (Edu + Claude Code)
+
+Local `main` was 5 commits ahead of GitHub and 7 behind. Merged `origin/main` (onde-estamos
+page, Praia Grande community note, items table, end-of-run Notion rule). One conflict, in
+`PROGRESS.md`: kept the local items table (newer stages for sj-3 and sj-4) and both sides'
+entries, in date order. Checks: `./scripts/check.sh` passes. Deployed: the push redeploys
+`main` on Vercel, but the local commits change nothing under `app/`, so the site is the same
+as before. Notion: task updated; maintenance log pending.
+
 ## 2026-12-07 — Draft rule for confirming answered number-hunt candidates (Edu + Claude Code)
 
 New `reports/number-hunt-2026-11/CONFIRMATION_RULE.md`: four proposed levels (confirmed,
@@ -29,6 +38,28 @@ the Prettier check of `PROGRESS.md`, from one line in an older entry; formatted)
 (docs only; nothing in `app/` changed). Not pushed: local `main` is ahead of and behind GitHub
 and needs a pull first. Open: Edu chooses the rule; calls after 29 November are not imported;
 the hand-off branch can be deleted. Notion: task updated; maintenance log pending.
+
+## 2026-12-07 — Mirror all community notes into the Sheet (Claude Code, Fable 5.2)
+
+The Overrides Sheet had no Community Notes tab, so a later Setup plus Sheet publish would have
+overwritten `data/community_notes.json` with only the new rows. Created the tab and filled it
+with the 12 notes that are live (11 older ones and Praia Grande), status `published`. The data
+validation that Setup adds to the category column was not applied; run Setup once from the
+Sheet menu. Checks: read the tab back and compared it to the JSON on `main`.
+Deployed: no app or dataset change. This supersedes the "Sheet still needs the same row" line
+in the entry below. Notion: done.
+
+## 2026-12-07 — Publish community note for Praia Grande, CNES 2716097 (Claude Code, Fable 5.2)
+
+A reader reported by email (6 Dec) that Complexo Hospitalar Irmã Dulce no longer treats
+venomous-animal accidents, that care moved to the nearby Pronto-Socorro, and that scorpion
+antivenom was unavailable at the time. Edu asked to publish it as a community report. Added a
+`wrong_unit` note in `data/community_notes.json` (canned text, no reporter data, official
+fields untouched), rebuilt both `hospitals.json`, bumped `CACHE_NAME` to `soroja-v36` and added
+a test. Edited the JSON directly, as on 16 Oct; the Community Notes tab of the Sheet still
+needs the same row or the next Sheet publish will drop the note. Checks: `./scripts/check.sh`.
+Deployed: on merge to `main` (Vercel). Open: unverified with the hospital or the SES-SP; the
+name of the Pronto-Socorro is not confirmed; reply to the reporter is drafted, not sent.
 
 ## 2026-12-04 — Draft the FAPESP PIPE Jornada pre-proposal (Claude Code)
 
@@ -121,6 +152,12 @@ Checks: exact merged-table comparison, Supervisor parser and preservation checks
 Deployed: no; no application code or data changed. Remaining product work retains
 its recorded stage. Notion: pending (consolidated Supervisor Build log).
 
+## 2026-11-28 — Items table for Supervisor (Claude Sonnet, Supervisor U12)
+
+The table at the top lists open items by stage (captured, in progress, fixed, deployed, tested, dropped).
+Supervisor reads it for the morning brief; update a row's Stage and Updated date when an item moves.
+Drafted from the latest Open lines, Edu to trim.
+
 ## 2026-11-27 — Friday data-quality review (Codex)
 
 Reviewed one automated preview notification; no new community report or official reply.
@@ -141,6 +178,22 @@ or online. Result: it did NOT hold to 10:30. Call log: SoroJá dialled from 09:1
 run with a 5-minute delay (`interruptDaily` → `retryAt = now + 5 min`), which overwrote the 10:30. Any hold must be
 re-applied after every other call on the phone (`companion-bridge/mac/hold_soroja.py`). Today's 99-call goal may not be reached
 (about 1.5 h of window lost).
+
+## 2026-11-25 — Unlisted "onde estamos" page for sponsor conversations (Edu + Claude Code)
+
+Edu wants to send a link on the SoroJá domain instead of a PDF. New static page
+`app/onde-estamos.html` (images in `app/img/onde-estamos/`), copied as-is from the private overview
+artifact "SoroJá: onde estamos" (text, numbers, map and images; call data to 15/11, number hunt to
+22/11). It carries no budget figure and no amount asked: value is agreed in conversation. The page
+is unlisted: `noindex, nofollow` meta tag, no link from the app, no analytics script, and it is not
+in the service worker precache (so no `CACHE_NAME` bump). `vercel.json` untouched.
+Checks: `./scripts/check.sh` passed; page rendered headless at 1280 px and 375 px (10 images load,
+no console errors, no horizontal overflow, no script tags, no currency amounts in the text).
+Deployed: yes, by merging PR 58 to `main` on Edu's approval (25/11); Vercel publishes it at
+`https://soroja.com.br/onde-estamos`. Rollback: standard (revert the commit).
+Open: Edu to say who receives the link; nobody has been sent it. The
+noindex is a meta tag only (no `X-Robots-Tag` header), so the images themselves are not covered.
+Notion: done (task updated with the preview link).
 
 ## 2026-11-22 — Evening extraction, window reset on the phone, new radio hours (Edu + Claude Code)
 
