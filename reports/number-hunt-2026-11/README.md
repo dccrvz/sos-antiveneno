@@ -39,4 +39,6 @@ then rerun steps 6–7 and add the new numbers to the phone queue.
 - `number-hunt.html`: self-contained dashboard (map with state zoom, before/after by state, candidate book),
   published as a private artifact. Light theme only.
 
+Draft rule for turning an answered candidate into a confirmed number: `CONFIRMATION_RULE.md`.
+
 Methods, findings and open decisions: Notion page "Number Hunt" under the SoroJá hub.

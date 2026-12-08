@@ -1,24 +1,43 @@
 # Progress — SoroJá
 
-| ID   | Item                                                                                               | Stage       | Updated    | Link                                             |
-| ---- | -------------------------------------------------------------------------------------------------- | ----------- | ---------- | ------------------------------------------------ |
-| sj-1 | Edu to decide whether to re-read the 50 skipped calls (may raise the 272 answered)                 | captured    | 2026-11-22 |                                                  |
-| sj-2 | Edu to decide how a candidate number becomes a published number                                    | captured    | 2026-11-22 |                                                  |
-| sj-3 | Republish validacao.soroja.com.br and the private Number Hunt artifact with the 22/11 hunt data    | captured    | 2026-11-22 |                                                  |
-| sj-4 | Dialer phone: reapply the 10:30 hold after any other call (hold_soroja.py); 99-call goal at risk   | in progress | 2026-11-25 |                                                  |
-| sj-5 | Verify new airplane hours (21:00-06:59) and empty daily list on the phone's home screen            | deployed    | 2026-11-22 |                                                  |
-| sj-6 | MG, RN and RS data follow-ups moved to 01/12                                                       | captured    | 2026-11-27 |                                                  |
-| sj-7 | Create vault "DC Cruz — SoroJá" (not created yet)                                                  | captured    | 2026-11-13 |                                                  |
-| sj-8 | Edu to merge FAPESP PIPE PR #56 (stops PROGRESS conflicts); decide whether to purge commit 5d36545 | captured    | 2026-12-07 | https://github.com/dccrvz/sos-antiveneno/pull/56 |
+| ID   | Item                                                                                    | Stage    | Updated    | Link |
+| ---- | --------------------------------------------------------------------------------------- | -------- | ---------- | ---- |
+| sj-1 | Edu to decide whether to re-read the 50 skipped calls (may raise the 272 answered)      | captured | 2026-11-22 |      |
+| sj-2 | Edu to decide how a candidate number becomes a published number                         | captured | 2026-11-22 |      |
+| sj-3 | Publish the November 22 data to the validation dashboard and private Number Hunt page   | fixed    | 2026-11-30 |      |
+| sj-4 | November 25 morning hold expired after an intervening call                              | dropped  | 2026-11-30 |      |
+| sj-5 | Verify new airplane hours (21:00-06:59) and empty daily list on the phone's home screen | deployed | 2026-11-22 |      |
+| sj-6 | MG, RN and RS data follow-ups moved to 01/12                                            | captured | 2026-11-27 |      |
+| sj-7 | Create vault "DC Cruz — SoroJá" (not created yet)                                       | captured | 2026-11-13 |      |
 
 Dated log of every change, newest first. Each entry says what changed, why, which checks
 ran, whether it was deployed, and what is still open. Format: see `AGENTS.md`.
 
-## 2026-12-07 — FAPESP PIPE branch: main merged again, twice (Claude Code)
+## 2026-12-07 — Merge GitHub main into local main and push (Edu + Claude Code)
 
-Routine: resolved PROGRESS.md conflicts on PR #56, keeping both sides; sj-8 date updated. Checks:
-prettier, `git diff --check`. Deployed: no. Open: sj-8 (merge PR #56, which has no approval yet).
-Notion: done (FAPESP pre-proposal task).
+Local `main` was 5 commits ahead of GitHub and 7 behind. Merged `origin/main` (onde-estamos
+page, Praia Grande community note, items table, end-of-run Notion rule). One conflict, in
+`PROGRESS.md`: kept the local items table (newer stages for sj-3 and sj-4) and both sides'
+entries, in date order. Checks: `./scripts/check.sh` passes. Deployed: the push redeploys
+`main` on Vercel, but the local commits change nothing under `app/`, so the site is the same
+as before. Notion: task updated; maintenance log pending.
+
+## 2026-12-07 — Draft rule for confirming answered number-hunt candidates (Edu + Claude Code)
+
+New `reports/number-hunt-2026-11/CONFIRMATION_RULE.md`: four proposed levels (confirmed,
+probable, other place, same unit but office hours), a short re-call script, a review sheet
+layout, and the decisions Edu still has to make (sj-1, sj-2). The levels and script come from
+a Supervisor hand-off to Claude (branch `handoff/hmxdw6als03943fc1`, not merged). That
+hand-off started from the last commit and so saw first-run figures only (45 answered); the
+second-run files had been sitting uncommitted since 29 November. Those files and six
+PROGRESS entries (25 Nov to 4 Dec) were committed first, unchanged, in 92103dc. The document
+was then added by hand with the figures of the 29 November import: 1,372 of 1,602 dialled,
+100 answered covering 89 units, 22 another place, 78 answered and unconfirmed (36 first run,
+42 second). Checks: `git diff --check` clean; `./scripts/check.sh` passes (it failed first on
+the Prettier check of `PROGRESS.md`, from one line in an older entry; formatted). Deployed: no
+(docs only; nothing in `app/` changed). Not pushed: local `main` is ahead of and behind GitHub
+and needs a pull first. Open: Edu chooses the rule; calls after 29 November are not imported;
+the hand-off branch can be deleted. Notion: task updated; maintenance log pending.
 
 ## 2026-12-07 — Mirror all community notes into the Sheet (Claude Code, Fable 5.2)
 
@@ -42,10 +61,103 @@ needs the same row or the next Sheet publish will drop the note. Checks: `./scri
 Deployed: on merge to `main` (Vercel). Open: unverified with the hospital or the SES-SP; the
 name of the Pronto-Socorro is not confirmed; reply to the reporter is drafted, not sent.
 
-## 2026-11-28 — FAPESP PIPE branch: main merged again (Claude Code)
+## 2026-12-07 — FAPESP PIPE branch: main merged three times (Claude Code)
 
-Routine: resolved a PROGRESS.md conflict on PR #56, keeping both sides, and added item sj-8 for
-the PR's open decision. Checks: prettier, `git diff --check`. Deployed: no. Notion: pending.
+Routine: resolved PROGRESS.md conflicts on PR #56. To stop them recurring, this branch's log
+entries now sit in date order below main's, and the branch-only item row sj-8 was dropped; the
+open PR decision (close or merge #56, purge commit 5d36545) is tracked on the Notion FAPESP task.
+Checks: prettier, `git diff --check`. Deployed: no. Notion: done (FAPESP pre-proposal task).
+
+## 2026-12-04 — Draft the FAPESP PIPE Jornada pre-proposal (Claude Code)
+
+Edu decided on 4 Dec to apply, doing the critical research himself at 24 h/week. Read the
+official call (PIPE Jornada Tecnológica 2ª Rodada 2026 – Fase 1, fapesp.br/pipe/jornada-tecnologica-2026-2a-rodada-fase-1):
+pre-proposal due 26/01/2027, five SAGe fields (1,500 chars each, methodology 2,000), budget in
+three headings. Wrote draft v1 in pt-BR as a Notion child page of the task, using only verified
+numbers with cut-off dates (official calls to 15/11, number hunt to 29/11, CNES/SINAN/SIH
+reports of 15/11). No budget figures; gaps marked [LACUNA]. New flag: Bolsa PE needs 40 h
+exclusive with no other pay (§5.1 e.1.4). Checks: character count of each field.
+Deployed: no. Nothing submitted, no SAGe account, nobody contacted. Open: Edu to review and
+answer the checklist (research site, rights, business model, clinical partner), check 11/12.
+Notion: done (draft page, task, PIPE preparation page). This entry was not committed because
+this log already held other uncommitted edits and the branch has diverged.
+
+## 2026-12-04 — Friday data-quality review (Codex)
+
+Checked Gmail by label and recovery search; no new messages or reporting gaps.
+Rechecked MG and RN Ministry pages and searched official Canoas reopening sources.
+No confirmed correction. Notion review and intake log updated; next check 2026-12-08.
+Deployed: no. No app, dataset, or Control Sheet change. Local fast-forward remained
+blocked by branch divergence; no merge or rebase was attempted.
+
+## 2026-12-01 — Tuesday operations review (Codex)
+
+Reconciled two automated Gmail notices and verified the Notion review and intake log.
+Rechecked the official MG and RN sources and looked for Canoas reopening evidence;
+no confirmed correction. Next review: 2026-12-04. GoatCounter required sign-in and
+the background browser was unavailable; no metrics for November 23–29 versus 16–22.
+The existing analytics task is due for review on 2026-12-08.
+
+Deployed: no. No app or dataset change. Notion: done. Local fast-forward did not run
+because the branch diverged; no merge or rebase was attempted.
+
+## 2026-11-30 — Reconcile two dated phone tasks (Edu + Codex)
+
+Closed the November 22 dashboard and private Number Hunt publication item from the
+same-day archive and validation diary. A read-only check of the live dashboard
+confirmed data through November 29. The November 29 archive describes the separate
+private artifact as the prior snapshot. Dropped the November 25 morning hold. That
+day's log records that the hold failed after another call. The request applied to
+that morning, and the November 29 log records a 09:00 alarm for November 30.
+
+Deployed: no. No calls, phone changes or republication. Notion project log updated.
+
+## 2026-11-30 — Prepare sponsor selection and verify the phone evidence (Edu + Codex)
+
+The private Notion campaign task now tracks ten sponsor prospects with verified
+institutional channels, local fit and remaining qualification questions. The
+sponsor overview still shows the November 22 cutoff for alternative numbers.
+The disclosure task records three options and a fresh count using the last
+attempt per distinct number. The official and alternative series reconcile to
+3,938 attempts through November 29. The public project data and site were
+unchanged. No outreach took place.
+
+Checks included all ten institutional pages, the live overview, the private
+dashboard source and the November 29 validation diary. Notion project log and
+three task records updated. Edu chooses the first prospect and audience and
+identifies who requested the overview. Deployment was unnecessary.
+
+## 2026-11-29 — Download and review phone calls through 29 November (Codex)
+
+Archived and imported 679 new candidate calls from 23–29 November without duplicates;
+validated 2,037 WAV files and reviewed local Whisper drafts. Found 55 probable human
+answers, including 13 explicitly other offices/departments; 42 identity follow-ups.
+Updated both dashboard builds, local Number Hunt page/source scores and wrong-destination
+map. Official-list results and public medical dataset unchanged. Full evidence and commands
+remain in the separate phone workspace: `work/nov29-extract/` and
+`outputs/call-archive/2026-11-29-review/`.
+
+Checks: phone journal SHA-256 match; waveform count; official/hunt/date/state/mobile
+browser checks; published payload matches all 3,938 attempt IDs and excludes transcripts,
+audio paths and local filesystem paths. Deployed: validation dashboard only,
+`dpl_8DiW3NczaUC384U1bp8FYRnALK65`. Phone unchanged; existing 23 Nov–2 Dec window and
+30 Nov 09:00 exact alarm verified. Remaining: 230 candidates; identity review task in Notion
+(check 1 Dec); 50 historical skipped recordings remain unreclassified.
+Checks note: git diff --check passed for PROGRESS.md. Repository npm run format:check reports five pre-existing formatting issues in unrelated outreach/deep-research Markdown; those files were left untouched. See work/nov29-extract/repo-format.log. Dashboard and archive checks passed.
+
+Git fast-forward was blocked by pre-existing branch divergence; no merge, reset or push.
+Notion: diary, runbook, project and Number Hunt status updated. Review task:
+https://app.notion.com/p/428eeae1044a81b6b685d9143578240a (check 1 Dec).
+
+## 2026-11-29 — Make the existing task list visible in Supervisor (Edu + Codex)
+
+At Edu's request, copied only the already-merged items table from origin/main
+into this working copy. Kept every item ID, stage and date; preserved the active
+branch, previous log text and all pre-existing unfinished files. Existing log
+edits remain outside the documentation commit. No feature integration was performed.
+Checks: exact merged-table comparison, Supervisor parser and preservation checks.
+Deployed: no; no application code or data changed. Remaining product work retains
+its recorded stage. Notion: pending (consolidated Supervisor Build log).
 
 ## 2026-11-28 — Items table for Supervisor (Claude Sonnet, Supervisor U12)
 
@@ -53,11 +165,31 @@ The table at the top lists open items by stage (captured, in progress, fixed, de
 Supervisor reads it for the morning brief; update a row's Stage and Updated date when an item moves.
 Drafted from the latest Open lines, Edu to trim.
 
-## 2026-11-25 — FAPESP PIPE branch: main merged again (Claude Code)
+## 2026-11-28 — FAPESP PIPE branch: main merged again (Claude Code)
 
-Routine: resolved a PROGRESS.md conflict on PR #56, keeping both sides. Checks: prettier,
-`git diff --check`. Deployed: no. Open: merge PR #56 to stop these recurring conflicts; old PR
-commit 5d36545 still shows the removed budget estimates (Edu's call). Notion: pending.
+Routine: resolved a PROGRESS.md conflict on PR #56, keeping both sides, and added item sj-8 for
+the PR's open decision. Checks: prettier, `git diff --check`. Deployed: no. Notion: pending.
+
+## 2026-11-27 — Friday data-quality review (Codex)
+
+Reviewed one automated preview notification; no new community report or official reply.
+Rechecked primary sources for MG, RN and Canoas and compared the João XXIII contact
+with the live dataset. No confirmed correction. Notion: review and intake checkpoint
+recorded; MG/RN/RS follow-ups moved to 01/12. Friday analytics not scheduled.
+Deployed: no. No application or dataset changes. The local fast-forward was blocked
+by existing edits to this log; those edits were preserved.
+
+## 2026-11-25 — First dial of the day moved to 10:30 (Edu + Claude Code)
+
+On Edu's request (to keep the phone free for a Companion call), on the dialer phone only: the app was force-stopped,
+`retryAt` in `shared_prefs/daily-goal.xml` set to 2026-11-25 10:30 (Brasília), and the app restarted with its
+own boot receiver. Read back: alarm `NEXT` at 10:30:00. Window, queue, journal and the 14:00 window untouched.
+Backup of the old file on the phone: `/data/local/tmp/daily-goal.bak-20261125.xml`. Nothing changed in this repo
+or online. Result: it did NOT hold to 10:30. Call log: SoroJá dialled from 09:17:54, five minutes after a Companion call
+(09:07-09:14) ended. The dialer, as the phone's call app, reacts to any call that is not its own by restarting its
+run with a 5-minute delay (`interruptDaily` → `retryAt = now + 5 min`), which overwrote the 10:30. Any hold must be
+re-applied after every other call on the phone (`companion-bridge/mac/hold_soroja.py`). Today's 99-call goal may not be reached
+(about 1.5 h of window lost).
 
 ## 2026-11-25 — Unlisted "onde estamos" page for sponsor conversations (Edu + Claude Code)
 
@@ -75,11 +207,11 @@ Open: Edu to say who receives the link; nobody has been sent it. The
 noindex is a meta tag only (no `X-Robots-Tag` header), so the images themselves are not covered.
 Notion: done (task updated with the preview link).
 
-## 2026-11-22 — FAPESP PIPE branch: main merged again, twice (Claude Code)
+## 2026-11-25 — FAPESP PIPE branch: main merged again (Claude Code)
 
-Routine: resolved PROGRESS.md conflicts on PR #56, keeping both sides. Checks: prettier,
-`git diff --check`. Deployed: no. Open: old PR commit 5d36545 still shows the removed budget
-estimates (Edu's call). Notion: pending.
+Routine: resolved a PROGRESS.md conflict on PR #56, keeping both sides. Checks: prettier,
+`git diff --check`. Deployed: no. Open: merge PR #56 to stop these recurring conflicts; old PR
+commit 5d36545 still shows the removed budget estimates (Edu's call). Notion: pending.
 
 ## 2026-11-22 — Evening extraction, window reset on the phone, new radio hours (Edu + Claude Code)
 
@@ -124,14 +256,11 @@ Number Hunt artifact not republished (waiting for Edu). Open: Edu's call on re-r
 skipped calls, on republishing, and on how a candidate becomes a published number. Notion: done
 (call diary, operations page, Number Hunt page, Call Center status page).
 
-## 2026-11-19 — FAPESP PIPE branch: main merged, budget estimates removed (Claude Code)
+## 2026-11-22 — FAPESP PIPE branch: main merged again, twice (Claude Code)
 
-Merged main into PR #56 twice (PROGRESS.md conflicts only, both sides kept). To follow the new
-no-budget-figures rule, removed the illustrative budget table from `OUTLINE.md` §4.10 and the
-estimate in `GAPS.md` D.1; they now point to the Notion budget page. FAPESP's published call caps
-and scholarship rates stay, with sources. Checks: prettier, `git diff --check`. Deployed: no.
-Open: the earlier PR commit 5d36545 still carries the removed estimates on the public PR branch;
-removing them needs a history rewrite, which is Edu's call. Notion: pending.
+Routine: resolved PROGRESS.md conflicts on PR #56, keeping both sides. Checks: prettier,
+`git diff --check`. Deployed: no. Open: old PR commit 5d36545 still shows the removed budget
+estimates (Edu's call). Notion: pending.
 
 ## 2026-11-19 — No budget figures in GitHub (Edu + Claude Code)
 
@@ -206,25 +335,14 @@ carrier artifact. Open: draft still says "about 2 thousand numbers" and links `e
 to ask; whether to allow state quotas. Next step: Edu's choice between the per-state packs and the
 name match. Notion: pending.
 
-## 2026-11-15 — FAPESP PIPE Phase 1 outline and gaps (Claude Code)
+## 2026-11-19 — FAPESP PIPE branch: main merged, budget estimates removed (Claude Code)
 
-Added `docs/funding/fapesp-pipe/OUTLINE.md` and `GAPS.md`. The outline gives the deadline and
-checklist, the call rules with source URLs, a proposed research question (a per-unit reliability
-score plus accessibility by antivenom type), pre-proposal drafts within the SAGe character limits,
-and an outline with a draft paragraph for each of the 12 Anexo 1 sections. GAPS lists the company,
-team, letters, budget, research question and IP items, each marked blocking or nice-to-have.
-Main finding: the date 2026-11-16 is the launch of the **PIPE Jornada 8th call ("Geral")**, whose
-text is not published yet. Regular PIPE Phase 1 is continuous flow (9 months, ≤R$ 300k). The
-previous Jornada general call allowed 12 months and ≤R$ 500k.
-Sources: fapesp.br/pipe, /pipe/normas, /pipejornada, /pipe/jornada-tecnologica-2026-fase-1 and the
-Anexo 1 template. Gemini was not used: the inputs were small enough to read here.
-Checks: `git diff --check`, prettier on the new files.
-Deployed: no (docs only). Nothing was submitted and no one was contacted.
-Open items:
-
-- `reports/hospital-value-2026-11/` (cited) is still uncommitted in the main checkout.
-- The two deep-research files disagree on whether NT 127/2026 uses the terms PEACA/PEASA.
-- Notion: pending.
+Merged main into PR #56 twice (PROGRESS.md conflicts only, both sides kept). To follow the new
+no-budget-figures rule, removed the illustrative budget table from `OUTLINE.md` §4.10 and the
+estimate in `GAPS.md` D.1; they now point to the Notion budget page. FAPESP's published call caps
+and scholarship rates stay, with sources. Checks: prettier, `git diff --check`. Deployed: no.
+Open: the earlier PR commit 5d36545 still carries the removed estimates on the public PR branch;
+removing them needs a history rewrite, which is Edu's call. Notion: pending.
 
 ## 2026-11-15 — Number hunt run loaded on the Samsung; source scoring (Edu + Claude Code)
 
@@ -302,6 +420,26 @@ have no listed unit (incl. Bento Gonçalves/RS); 206 listed municipalities had z
 (OuvERJ) matches federal 33/33. No app or data change. Checks: `git diff --check`.
 Deployed: no. Open: LAI request for SIES/SI-PNI per-unit data; re-verify the 107 CNES-inactive units.
 Notion: pending.
+
+## 2026-11-15 — FAPESP PIPE Phase 1 outline and gaps (Claude Code)
+
+Added `docs/funding/fapesp-pipe/OUTLINE.md` and `GAPS.md`. The outline gives the deadline and
+checklist, the call rules with source URLs, a proposed research question (a per-unit reliability
+score plus accessibility by antivenom type), pre-proposal drafts within the SAGe character limits,
+and an outline with a draft paragraph for each of the 12 Anexo 1 sections. GAPS lists the company,
+team, letters, budget, research question and IP items, each marked blocking or nice-to-have.
+Main finding: the date 2026-11-16 is the launch of the **PIPE Jornada 8th call ("Geral")**, whose
+text is not published yet. Regular PIPE Phase 1 is continuous flow (9 months, ≤R$ 300k). The
+previous Jornada general call allowed 12 months and ≤R$ 500k.
+Sources: fapesp.br/pipe, /pipe/normas, /pipejornada, /pipe/jornada-tecnologica-2026-fase-1 and the
+Anexo 1 template. Gemini was not used: the inputs were small enough to read here.
+Checks: `git diff --check`, prettier on the new files.
+Deployed: no (docs only). Nothing was submitted and no one was contacted.
+Open items:
+
+- `reports/hospital-value-2026-11/` (cited) is still uncommitted in the main checkout.
+- The two deep-research files disagree on whether NT 127/2026 uses the terms PEACA/PEASA.
+- Notion: pending.
 
 ## 2026-11-14 — Repo transferred to dccrvz/sos-antiveneno (Edu + Claude Code)
 
