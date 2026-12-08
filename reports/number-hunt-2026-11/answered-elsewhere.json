@@ -1,5 +1,5 @@
 {
-  "note": "Candidate numbers where a person answered but said it was another place (manual read of the recordings, 2026-11-22). They do not count as a working number for the unit.",
+  "note": "Candidate numbers where a respondent explicitly identified another place or department. Manual transcript reviews on 22 and 29 November; original audio retained. Not counted as a working contact for the intended unit.",
   "numbers": {
     "7420400001": "city hall",
     "1833614423": "private company",
@@ -9,6 +9,19 @@
     "6536135387": "state health secretariat",
     "6635923200": "city hall",
     "7531992280": "city hall",
-    "6436418785": "municipal ombudsman"
+    "6436418785": "municipal ombudsman",
+    "6635972800": "city hall (Nova Monte Verde), explicit respondent identification",
+    "3438391800": "city hall, explicit respondent greeting",
+    "6734781126": "health secretariat; respondent explicitly says this is not the unit",
+    "6233791881": "health secretariat, explicit respondent identification",
+    "6436088900": "city hall of Bom Jesus, explicitly identified by respondent",
+    "4136031381": "city hall, respondent greeting",
+    "1138766787": "administrative headquarters in Sao Paulo, explicitly identified; intended facility is in Senges PR",
+    "1934759000": "city hall central switchboard, explicitly identified",
+    "3436741972": "health secretariat, explicit respondent greeting",
+    "4635551492": "Planalto accounting office, explicitly identified",
+    "6635972801": "fleet department, rather than intended health unit",
+    "1934759002": "finance secretariat, explicitly identified",
+    "1148869600": "city hall of Itu, respondent greeting"
   }
 }

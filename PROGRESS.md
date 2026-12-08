@@ -13,6 +13,39 @@
 Dated log of every change, newest first. Each entry says what changed, why, which checks
 ran, whether it was deployed, and what is still open. Format: see `AGENTS.md`.
 
+## 2026-12-04 — Draft the FAPESP PIPE Jornada pre-proposal (Claude Code)
+
+Edu decided on 4 Dec to apply, doing the critical research himself at 24 h/week. Read the
+official call (PIPE Jornada Tecnológica 2ª Rodada 2026 – Fase 1, fapesp.br/pipe/jornada-tecnologica-2026-2a-rodada-fase-1):
+pre-proposal due 26/01/2027, five SAGe fields (1,500 chars each, methodology 2,000), budget in
+three headings. Wrote draft v1 in pt-BR as a Notion child page of the task, using only verified
+numbers with cut-off dates (official calls to 15/11, number hunt to 29/11, CNES/SINAN/SIH
+reports of 15/11). No budget figures; gaps marked [LACUNA]. New flag: Bolsa PE needs 40 h
+exclusive with no other pay (§5.1 e.1.4). Checks: character count of each field.
+Deployed: no. Nothing submitted, no SAGe account, nobody contacted. Open: Edu to review and
+answer the checklist (research site, rights, business model, clinical partner), check 11/12.
+Notion: done (draft page, task, PIPE preparation page). This entry was not committed because
+this log already held other uncommitted edits and the branch has diverged.
+
+## 2026-12-04 — Friday data-quality review (Codex)
+
+Checked Gmail by label and recovery search; no new messages or reporting gaps.
+Rechecked MG and RN Ministry pages and searched official Canoas reopening sources.
+No confirmed correction. Notion review and intake log updated; next check 2026-12-08.
+Deployed: no. No app, dataset, or Control Sheet change. Local fast-forward remained
+blocked by branch divergence; no merge or rebase was attempted.
+
+## 2026-12-01 — Tuesday operations review (Codex)
+
+Reconciled two automated Gmail notices and verified the Notion review and intake log.
+Rechecked the official MG and RN sources and looked for Canoas reopening evidence;
+no confirmed correction. Next review: 2026-12-04. GoatCounter required sign-in and
+the background browser was unavailable; no metrics for November 23–29 versus 16–22.
+The existing analytics task is due for review on 2026-12-08.
+
+Deployed: no. No app or dataset change. Notion: done. Local fast-forward did not run
+because the branch diverged; no merge or rebase was attempted.
+
 ## 2026-11-30 — Reconcile two dated phone tasks (Edu + Codex)
 
 Closed the November 22 dashboard and private Number Hunt publication item from the
@@ -40,6 +73,28 @@ three task records updated. Edu chooses the first prospect and audience and
 identifies who requested the overview. Deployment was unnecessary.
 
 
+## 2026-11-29 — Download and review phone calls through 29 November (Codex)
+
+Archived and imported 679 new candidate calls from 23–29 November without duplicates;
+validated 2,037 WAV files and reviewed local Whisper drafts. Found 55 probable human
+answers, including 13 explicitly other offices/departments; 42 identity follow-ups.
+Updated both dashboard builds, local Number Hunt page/source scores and wrong-destination
+map. Official-list results and public medical dataset unchanged. Full evidence and commands
+remain in the separate phone workspace: `work/nov29-extract/` and
+`outputs/call-archive/2026-11-29-review/`.
+
+Checks: phone journal SHA-256 match; waveform count; official/hunt/date/state/mobile
+browser checks; published payload matches all 3,938 attempt IDs and excludes transcripts,
+audio paths and local filesystem paths. Deployed: validation dashboard only,
+`dpl_8DiW3NczaUC384U1bp8FYRnALK65`. Phone unchanged; existing 23 Nov–2 Dec window and
+30 Nov 09:00 exact alarm verified. Remaining: 230 candidates; identity review task in Notion
+(check 1 Dec); 50 historical skipped recordings remain unreclassified.
+Checks note: git diff --check passed for PROGRESS.md. Repository npm run format:check reports five pre-existing formatting issues in unrelated outreach/deep-research Markdown; those files were left untouched. See work/nov29-extract/repo-format.log. Dashboard and archive checks passed.
+
+Git fast-forward was blocked by pre-existing branch divergence; no merge, reset or push.
+Notion: diary, runbook, project and Number Hunt status updated. Review task:
+https://app.notion.com/p/428eeae1044a81b6b685d9143578240a (check 1 Dec).
+
 ## 2026-11-29 — Make the existing task list visible in Supervisor (Edu + Codex)
 
 At Edu's request, copied only the already-merged items table from origin/main
@@ -49,6 +104,27 @@ edits remain outside the documentation commit. No feature integration was perfor
 Checks: exact merged-table comparison, Supervisor parser and preservation checks.
 Deployed: no; no application code or data changed. Remaining product work retains
 its recorded stage. Notion: pending (consolidated Supervisor Build log).
+
+## 2026-11-27 — Friday data-quality review (Codex)
+
+Reviewed one automated preview notification; no new community report or official reply.
+Rechecked primary sources for MG, RN and Canoas and compared the João XXIII contact
+with the live dataset. No confirmed correction. Notion: review and intake checkpoint
+recorded; MG/RN/RS follow-ups moved to 01/12. Friday analytics not scheduled.
+Deployed: no. No application or dataset changes. The local fast-forward was blocked
+by existing edits to this log; those edits were preserved.
+
+## 2026-11-25 — First dial of the day moved to 10:30 (Edu + Claude Code)
+
+On Edu's request (to keep the phone free for a Companion call), on the dialer phone only: the app was force-stopped,
+`retryAt` in `shared_prefs/daily-goal.xml` set to 2026-11-25 10:30 (Brasília), and the app restarted with its
+own boot receiver. Read back: alarm `NEXT` at 10:30:00. Window, queue, journal and the 14:00 window untouched.
+Backup of the old file on the phone: `/data/local/tmp/daily-goal.bak-20261125.xml`. Nothing changed in this repo
+or online. Result: it did NOT hold to 10:30. Call log: SoroJá dialled from 09:17:54, five minutes after a Companion call
+(09:07-09:14) ended. The dialer, as the phone's call app, reacts to any call that is not its own by restarting its
+run with a 5-minute delay (`interruptDaily` → `retryAt = now + 5 min`), which overwrote the 10:30. Any hold must be
+re-applied after every other call on the phone (`companion-bridge/mac/hold_soroja.py`). Today's 99-call goal may not be reached
+(about 1.5 h of window lost).
 
 ## 2026-11-22 — Evening extraction, window reset on the phone, new radio hours (Edu + Claude Code)
 
