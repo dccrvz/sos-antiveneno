@@ -9,10 +9,28 @@
 | sj-5 | Verify new airplane hours (21:00-06:59) and empty daily list on the phone's home screen            | deployed    | 2026-11-22 |                                                  |
 | sj-6 | MG, RN and RS data follow-ups moved to 01/12                                                       | captured    | 2026-11-27 |                                                  |
 | sj-7 | Create vault "DC Cruz — SoroJá" (not created yet)                                                  | captured    | 2026-11-13 |                                                  |
-| sj-8 | Edu to merge FAPESP PIPE PR #56 (stops PROGRESS conflicts); decide whether to purge commit 5d36545 | captured    | 2026-11-28 | https://github.com/dccrvz/sos-antiveneno/pull/56 |
+| sj-8 | Edu to merge FAPESP PIPE PR #56 (stops PROGRESS conflicts); decide whether to purge commit 5d36545 | captured    | 2026-12-07 | https://github.com/dccrvz/sos-antiveneno/pull/56 |
 
 Dated log of every change, newest first. Each entry says what changed, why, which checks
 ran, whether it was deployed, and what is still open. Format: see `AGENTS.md`.
+
+## 2026-12-07 — FAPESP PIPE branch: main merged again (Claude Code)
+
+Routine: resolved a PROGRESS.md conflict on PR #56, keeping both sides; sj-8 date updated. Checks:
+prettier, `git diff --check`. Deployed: no. Open: sj-8 (merge PR #56, which has no approval yet).
+Notion: done (FAPESP pre-proposal task).
+
+## 2026-12-07 — Publish community note for Praia Grande, CNES 2716097 (Claude Code, Fable 5.2)
+
+A reader reported by email (6 Dec) that Complexo Hospitalar Irmã Dulce no longer treats
+venomous-animal accidents, that care moved to the nearby Pronto-Socorro, and that scorpion
+antivenom was unavailable at the time. Edu asked to publish it as a community report. Added a
+`wrong_unit` note in `data/community_notes.json` (canned text, no reporter data, official
+fields untouched), rebuilt both `hospitals.json`, bumped `CACHE_NAME` to `soroja-v36` and added
+a test. Edited the JSON directly, as on 16 Oct; the Community Notes tab of the Sheet still
+needs the same row or the next Sheet publish will drop the note. Checks: `./scripts/check.sh`.
+Deployed: on merge to `main` (Vercel). Open: unverified with the hospital or the SES-SP; the
+name of the Pronto-Socorro is not confirmed; reply to the reporter is drafted, not sent.
 
 ## 2026-11-28 — FAPESP PIPE branch: main merged again (Claude Code)
 

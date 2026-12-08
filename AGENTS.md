@@ -167,3 +167,5 @@ Open items, risks, Notion: done/pending.
 ```
 
 <!-- project-kit:end -->
+
+At the end of every run, follow the global "End of every run: update Notion" rule (Notion Task Database collection://31eeeae1-044a-800c-b3ee-000b62f0ae9f).

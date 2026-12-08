@@ -60898,6 +60898,13 @@
     "city": "Praia Grande",
     "hospital_name": "Complexo Hospitalar Irmã Dulce",
     "address": "Rua Dair Borges, 550 - Boqueirão",
+    "community_notes": [
+      {
+        "category": "wrong_unit",
+        "reported_at": "2026-12-06",
+        "public_summary": "Relato da comunidade: o atendimento a picadas não é mais feito neste hospital, e sim no Pronto-Socorro próximo. Segundo o relato, não havia soro antiescorpiônico no momento. Informação não confirmada oficialmente. Ligue antes de se deslocar: (13) 3476 4435."
+      }
+    ],
     "phones": [
       "(13) 3476 4435"
     ],
