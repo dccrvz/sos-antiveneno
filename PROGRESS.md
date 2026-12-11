@@ -13,6 +13,28 @@
 Dated log of every change, newest first. Each entry says what changed, why, which checks
 ran, whether it was deployed, and what is still open. Format: see `AGENTS.md`.
 
+## 2026-12-11 — Close PR #56, merge prettier bump #63 (Edu + Claude Code, Opus 5.5)
+
+Edu asked for the open-PR call to be made for him. PR #56 (FAPESP outline) closed with a
+comment: the application was dropped today, so the outline is obsolete (branch kept, draft v1 in
+Notion). PR #57 was already closed by Dependabot and replaced by #63 (prettier 3.9.10 → 3.10.2,
+dev-only, `package.json` + lock). #63 merged: all CI checks green (format, unit-tests,
+dataset-validation, canonicalizer, security-config). No open PRs left.
+Deployed: the merge redeploys `main` on Vercel, but nothing under `app/` changed. Notion: done.
+
+## 2026-12-11 — Drop the FAPESP PIPE Jornada application (Edu + Claude Code, Opus 5.5)
+
+Edu reviewed the recap and dropped the pre-proposal. The program bans salaries, and the
+researcher scholarship (Bolsa PE) needs 40 h/week exclusive with no other income, so it would
+not pay him. Its conditions (São Paulo research site, company ownership of results, fixed team)
+also did not suit SoroJá. Priority moves to sponsorship without those conditions. Nothing was
+submitted and no SAGe account was created. Draft v1 stays in Notion for reuse.
+Deployed: no. Open: PR #56 (old outline) can be closed. Notion: done (task cancelled, prep page noted).
+
+## 2026-12-10 — Prioritize proposal work over maintenance PRs (T3 Code / Codex, gpt-6-astra)
+
+Read-only reconciliation of PRs #56 and #57 against the current Notion project and funding task. The project and proposal remain priorities, but the December 4 private proposal draft supersedes PR #56's older outline. Do not merge that outline as current guidance; its disposition awaits the owner's proposal review. PR #57 only updates the formatter and is deferred behind a blocking client dependency fix. No changes to code, public data, PR state or production; no item-stage changes. Checks: live PR metadata and private task history. The existing Notion review task now records the distinction and the next review date. Documentation-only log; no test suite needed. Notion: updated.
+
 ## 2026-12-08 — Import and review the last hunt calls, 30 Nov–2 Dec (Claude Code, Opus 5.5)
 
 Edu asked whether the dialer runs today. It does not: it is disabled on the phone and its run
