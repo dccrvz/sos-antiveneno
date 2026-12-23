@@ -13,6 +13,20 @@
 Dated log of every change, newest first. Each entry says what changed, why, which checks
 ran, whether it was deployed, and what is still open. Format: see `AGENTS.md`.
 
+## 2026-12-23 — Trim agent instructions to what the code can't tell you (Claude Code, Claude Opus 5.5)
+
+`AGENTS.md` cut from 171 to ~85 lines: the project-kit block now uses the slimmed kit template
+(Notion URL still kept out of the public repo), the end-of-run Notion line and generic advice
+(token discipline, narrow PRs, "use the current branch") were dropped, and the validation list was
+replaced by `./scripts/check.sh` plus its real gotchas. The budget/funding rule moved from the kit
+block to the project rules. `GEMINI.md` is now just `@AGENTS.md`. RUNBOOK setup now states the
+Python/Node versions, uses a venv (pip on managed Pythons refuses global installs), fixes the
+`refresh_diff.py` call (it needs `--uf` and `--candidate`) and notes the skills are local-only.
+`scripts/check.sh` comment pointed at a non-existent `check.yml`; now `ci.yml`.
+Checks: `./scripts/check.sh` green in the work clone and in a clean clone set up only from the
+RUNBOOK; `npm run format:check` green. Backups of the old files are outside the repo.
+Deployed: no (draft PR). Open: questions for Edu listed in the PR. No item changes. Notion: pending.
+
 ## 2026-12-11 — Close PR #56, merge prettier bump #63 (Edu + Claude Code, Opus 5.5)
 
 Edu asked for the open-PR call to be made for him. PR #56 (FAPESP outline) closed with a

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pre-deploy check. Runs locally (./scripts/check.sh) and in CI (.github/workflows/check.yml).
+# Pre-deploy check. Runs locally (./scripts/check.sh) and in CI (.github/workflows/ci.yml).
 # It must pass before every deploy. Edit the PROJECT CHECKS section for this project.
 set -euo pipefail
 cd "$(dirname "$0")/.."
