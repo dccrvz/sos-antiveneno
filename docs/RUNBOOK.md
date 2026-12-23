@@ -5,11 +5,15 @@
 
 ## First-time setup
 
+Needs Python 3.12+ (CI uses 3.13) and Node 24 (CI) for prettier. No local services, no build
+step, no secrets for the check.
+
 ```bash
 git clone https://github.com/dccrvz/sos-antiveneno.git
 cd sos-antiveneno
 npm ci                       # prettier only
-python3 -m pip install pytest pdfplumber
+python3 -m venv .venv && . .venv/bin/activate   # git-ignored; avoids "externally-managed-environment" pip errors
+python -m pip install pytest pdfplumber         # pytest for the check; pdfplumber only for PDF extraction
 cp .env.example .env         # only needed for dataset refreshes (Google Maps key)
 ```
 
@@ -51,9 +55,10 @@ curl -s "https://soroja.com.br/sw.js?cb=$(date +%s)" | head -1
 
 ## Dataset refresh (new Ministry PDF)
 
-Follow [`PROCESS.md`](PROCESS.md) (or the `pesa-refresh` Claude skill). Short form:
+Follow [`PROCESS.md`](PROCESS.md) (or the `pesa-refresh` Claude skill, local-only in the git-ignored `.claude/skills/`). Short form:
 `python3 scripts/check_updates.py` → download PDF to `Docs Estado/` → extract to
-`extracted/{UF}.new.json` → `python3 scripts/refresh_diff.py` and review every change
+`extracted/{UF}.new.json` → `python3 scripts/refresh_diff.py --uf {UF} --candidate extracted/{UF}.new.json`
+and review every change
 (pdfplumber drops rows; cross-check raw PDF text) → promote → `./scripts/refresh_dataset.sh`
 → validate → commit. The full refresh calls Google Maps APIs (costs money): do not run it
 casually.
@@ -81,7 +86,7 @@ casually.
 - CI and scheduled jobs: GitHub → Actions (`CI`, `check-ms-updates`, `rebuild-hospitals-on-override`).
 - New Ministry PDFs: auto-opened GitHub issues from `check-ms-updates`.
 - Public error reports: private Control Sheet (ID in local `CLAUDE.md`); triage with the
-  `community-report` skill.
+  `community-report` skill (local-only, `.claude/skills/`).
 - Traffic: GoatCounter (aggregate, cookieless).
 
 ## Secrets inventory
