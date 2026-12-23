@@ -13,6 +13,14 @@
 Dated log of every change, newest first. Each entry says what changed, why, which checks
 ran, whether it was deployed, and what is still open. Format: see `AGENTS.md`.
 
+## 2026-12-23 — Dead-code audit: cleanup candidates recorded, nothing deleted (Claude Opus 5.5, T3 Code)
+
+- Added `docs/cleanup-candidates.md` with the proven and unproven deletion candidates for this repo from a
+  read-only audit of all 51 repos, plus the archive-first steps (tag, small PR, `docs/ARCHIVE.md`).
+- Why: Edu chose not to delete anything yet. He wants the list to hand when he next works here.
+- Checks: documentation only. No code changed.
+- Next: when working in an area that the file lists, re-verify the item, then follow its archive steps.
+
 ## 2026-12-11 — Close PR #56, merge prettier bump #63 (Edu + Claude Code, Opus 5.5)
 
 Edu asked for the open-PR call to be made for him. PR #56 (FAPESP outline) closed with a
